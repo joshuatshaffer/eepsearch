@@ -8,6 +8,13 @@
       "when": 1760735597605,
       "tag": "0000_equal_hellion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1760738629042,
+      "tag": "0001_lazy_archangel",
+      "breakpoints": true
     }
   ]
 }
