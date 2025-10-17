@@ -1,9 +1,9 @@
-import type { dbSqlite } from "./database/drizzle/db";
+import type { Db } from "./database/drizzle/db";
 
 declare global {
   namespace Vike {
     interface PageContext {
-      db: ReturnType<typeof dbSqlite>;
+      db: Db;
     }
   }
 }

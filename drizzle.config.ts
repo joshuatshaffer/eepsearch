@@ -1,17 +1,13 @@
 import "dotenv/config";
 import { defineConfig } from "drizzle-kit";
-
-if (!process.env.DATABASE_URL) {
-  throw new Error("Missing DATABASE_URL in .env file");
-}
+import { getDatabaseUrl } from "./database/drizzle/databaseUrl";
 
 export default defineConfig({
-  dialect: "sqlite",
+  dialect: "postgresql",
   schema: "./database/drizzle/schema/*",
   out: "./database/migrations",
 
   dbCredentials: {
-    // biome-ignore lint/style/noNonNullAssertion: exists
-    url: process.env.DATABASE_URL!,
+    url: getDatabaseUrl().toString(),
   },
 });

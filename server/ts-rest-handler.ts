@@ -1,5 +1,5 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: avoid platformContext type inference */
-import type { dbSqlite } from "../database/drizzle/db";
+import type { Db } from "../database/drizzle/db";
 import * as drizzleQueries from "../database/drizzle/queries/todos";
 import { fetchRequestHandler, tsr } from "@ts-rest/serverless/fetch";
 // TODO: stop using universal-middleware and directly integrate server middlewares instead and/or use vike-server https://vike.dev/vike-server. (Bati generates boilerplates that use universal-middleware https://github.com/magne4000/universal-middleware to make Bati's internal logic easier. This is temporary and will be removed soon.)
@@ -11,7 +11,7 @@ import { contract } from "../ts-rest/contract";
  *
  * @link {@see https://ts-rest.com/docs/serverless/fetch-runtimes/}
  **/
-const router = tsr.platformContext<{ db: ReturnType<typeof dbSqlite> }>().router(contract, {
+const router = tsr.platformContext<{ db: Db }>().router(contract, {
   demo: async () => {
     return {
       status: 200,
