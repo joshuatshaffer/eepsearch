@@ -1,4 +1,9 @@
 {
   "editor.formatOnSave": true,
-  "cSpell.words": ["tsvector"]
+  "cSpell.words": ["tsvector"],
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "always",
+    "source.sortImports": "always",
+    "source.removeUnusedImports": "always"
+  }
 }

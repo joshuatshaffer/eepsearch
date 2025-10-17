@@ -1,12 +1,13 @@
 import "dotenv/config";
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { dbMiddleware } from "./server/db-middleware";
-import { vikeHandler } from "./server/vike-handler";
-import { tsRestHandler } from "./server/ts-rest-handler";
+
 import { createHandler, createMiddleware } from "@universal-middleware/fastify";
 import Fastify from "fastify";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createDevMiddleware } from "vike";
+import { dbMiddleware } from "./server/db-middleware";
+import { tsRestHandler } from "./server/ts-rest-handler";
+import { vikeHandler } from "./server/vike-handler";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);

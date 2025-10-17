@@ -1,7 +1,7 @@
 // https://vike.dev/data
 
-import * as drizzleQueries from "../../database/drizzle/queries/todos";
 import type { PageContextServer } from "vike/types";
+import * as drizzleQueries from "../../database/drizzle/queries/todos";
 
 export type Data = {
   todo: { text: string }[];

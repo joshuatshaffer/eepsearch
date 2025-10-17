@@ -1,5 +1,5 @@
-import { Db, getDb } from "../database/drizzle/db";
 import type { Get, UniversalMiddleware } from "@universal-middleware/core";
+import { Db, getDb } from "../database/drizzle/db";
 
 declare global {
   namespace Universal {
