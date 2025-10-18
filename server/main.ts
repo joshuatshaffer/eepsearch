@@ -1,12 +1,10 @@
 import "dotenv/config";
 
-import { createHandler } from "@universal-middleware/fastify";
 import Fastify from "fastify";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createDevMiddleware } from "vike";
+import { createDevMiddleware, renderPage } from "vike";
 import { tsRestHandler } from "./ts-rest-handler";
-import { vikeHandler } from "./vike-handler";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -53,7 +51,18 @@ async function startServer() {
    *
    * @link {@see https://vike.dev}
    **/
-  app.all("/*", createHandler(vikeHandler)());
+  app.all("/*", async (request, reply) => {
+    const {
+      httpResponse: { statusCode, headers, getReadableNodeStream },
+    } = await renderPage({ urlOriginal: request.url, headersOriginal: request.headers });
+
+    for (const [name, value] of headers) {
+      reply.header(name, value);
+    }
+
+    reply.status(statusCode).send(await getReadableNodeStream());
+    return reply;
+  });
 
   return app;
 }
