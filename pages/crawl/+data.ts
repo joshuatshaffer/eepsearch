@@ -2,6 +2,7 @@ import type { PageContextServer } from "vike/types";
 
 import { Writable } from "node:stream";
 import { SAXParser } from "parse5-sax-parser";
+import { useConfig } from "vike-react/useConfig";
 import MIMEType from "whatwg-mimetype";
 import { getDb } from "../../database/drizzle/db";
 import { Pages } from "../../database/drizzle/schema/pages";
@@ -10,7 +11,13 @@ import { catchAndSerializeErrors } from "../../lib/SerializedError";
 export type Data = Awaited<ReturnType<typeof data>>;
 
 export default async function data(pageContext: PageContextServer) {
+  const config = useConfig();
+
   const url = (pageContext.urlParsed.search.url || "").trim();
+
+  config({
+    title: url ? `Crawl results | EepSearch` : "Crawl | EepSearch",
+  });
 
   return {
     url,
