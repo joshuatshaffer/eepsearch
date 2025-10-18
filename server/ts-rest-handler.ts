@@ -1,7 +1,6 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: avoid platformContext type inference */
 import { fetchRequestHandler, tsr } from "@ts-rest/serverless/fetch";
 import type { Db } from "../database/drizzle/db";
-import * as drizzleQueries from "../database/drizzle/queries/todos";
 // TODO: stop using universal-middleware and directly integrate server middlewares instead and/or use vike-server https://vike.dev/vike-server. (Bati generates boilerplates that use universal-middleware https://github.com/magne4000/universal-middleware to make Bati's internal logic easier. This is temporary and will be removed soon.)
 import type { Get, UniversalHandler } from "@universal-middleware/core";
 import { contract } from "../ts-rest/contract";
@@ -17,15 +16,6 @@ const router = tsr.platformContext<{ db: Db }>().router(contract, {
       status: 200,
       body: {
         demo: true,
-      },
-    };
-  },
-  createTodo: async ({ body }, _ctx) => {
-    await drizzleQueries.insertTodo(_ctx.db, body.text);
-    return {
-      status: 200,
-      body: {
-        status: "Ok",
       },
     };
   },

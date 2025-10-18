@@ -15,6 +15,13 @@
       "when": 1760738629042,
       "tag": "0001_lazy_archangel",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1760819884231,
+      "tag": "0002_fair_sunfire",
+      "breakpoints": true
     }
   ]
 }
