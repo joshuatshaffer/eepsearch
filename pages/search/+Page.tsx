@@ -3,8 +3,8 @@ import { useData } from "vike-react/useData";
 import { usePageContext } from "vike-react/usePageContext";
 import { navigate } from "vike/client/router";
 import { modifyUrl } from "vike/modifyUrl";
+import { isSerializedError } from "../../lib/SerializedError";
 import type { Data } from "./+data";
-import { isSerializedError } from "./SerializedError";
 
 export default function Page() {
   const pageContext = usePageContext();

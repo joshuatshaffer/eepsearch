@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import type { PageContextServer } from "vike/types";
 import { getDb } from "../../database/drizzle/db";
 import { Pages } from "../../database/drizzle/schema/pages";
-import { catchAndSerializeErrors } from "./SerializedError";
+import { catchAndSerializeErrors } from "../../lib/SerializedError";
 
 export type Data = Awaited<ReturnType<typeof data>>;
 

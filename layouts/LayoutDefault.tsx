@@ -16,6 +16,7 @@ export default function LayoutDefault({ children }: { children: React.ReactNode 
         <Logo />
         <Link href="/">Welcome</Link>
         <Link href="/search">Search</Link>
+        <Link href="/crawl">Crawl</Link>
         <Link href="/todo">Todo</Link>
         <Link href="/star-wars">Data Fetching</Link>
       </Sidebar>
