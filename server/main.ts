@@ -5,13 +5,13 @@ import Fastify from "fastify";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDevMiddleware } from "vike";
-import { dbMiddleware } from "./server/db-middleware";
-import { tsRestHandler } from "./server/ts-rest-handler";
-import { vikeHandler } from "./server/vike-handler";
+import { dbMiddleware } from "./db-middleware";
+import { tsRestHandler } from "./ts-rest-handler";
+import { vikeHandler } from "./vike-handler";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const root = __dirname;
+const root = dirname(__dirname);
 const port = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 const hmrPort = process.env.HMR_PORT ? parseInt(process.env.HMR_PORT, 10) : 24678;
 

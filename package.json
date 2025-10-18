@@ -1,9 +1,9 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "tsx ./fastify-entry.ts",
+    "dev": "tsx ./server/main.ts",
     "build": "vike build",
-    "preview": "cross-env NODE_ENV=production tsx ./fastify-entry.ts",
+    "preview": "cross-env NODE_ENV=production tsx ./server/main.ts",
     "drizzle:generate": "drizzle-kit generate",
     "drizzle:migrate": "drizzle-kit migrate",
     "drizzle:studio": "drizzle-kit studio",
