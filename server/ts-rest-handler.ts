@@ -1,16 +1,9 @@
-/** biome-ignore-all lint/suspicious/noExplicitAny: avoid platformContext type inference */
-import { fetchRequestHandler, tsr } from "@ts-rest/serverless/fetch";
-import type { Db } from "../database/drizzle/db";
-// TODO: stop using universal-middleware and directly integrate server middlewares instead and/or use vike-server https://vike.dev/vike-server. (Bati generates boilerplates that use universal-middleware https://github.com/magne4000/universal-middleware to make Bati's internal logic easier. This is temporary and will be removed soon.)
-import type { Get, UniversalHandler } from "@universal-middleware/core";
+import { initServer } from "@ts-rest/fastify";
 import { contract } from "../ts-rest/contract";
 
-/**
- * ts-rest route
- *
- * @link {@see https://ts-rest.com/docs/serverless/fetch-runtimes/}
- **/
-const router = tsr.platformContext<{ db: Db }>().router(contract, {
+const s = initServer();
+
+const router = s.router(contract, {
   demo: async () => {
     return {
       status: 200,
@@ -21,15 +14,4 @@ const router = tsr.platformContext<{ db: Db }>().router(contract, {
   },
 });
 
-export const tsRestHandler: Get<[], UniversalHandler> = () => async (request, ctx, runtime) =>
-  fetchRequestHandler({
-    request: new Request(request.url, request),
-    contract,
-    router,
-    options: {},
-    platformContext: {
-      ...ctx,
-      ...runtime,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } as any,
-  });
+export const tsRestHandler = s.plugin(router);

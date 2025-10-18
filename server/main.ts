@@ -46,7 +46,7 @@ async function startServer() {
     app.use(viteDevMiddleware);
   }
 
-  app.all("/api/*", createHandler(tsRestHandler)());
+  app.register(tsRestHandler);
 
   /**
    * Vike route

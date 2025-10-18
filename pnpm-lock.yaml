@@ -14,9 +14,9 @@ dependencies:
   '@ts-rest/core':
     specifier: ^3.52.1
     version: 3.52.1(@types/node@20.19.21)(zod@3.25.76)
-  '@ts-rest/serverless':
-    specifier: ^3.52.1
-    version: 3.52.1(@ts-rest/core@3.52.1)(zod@3.25.76)
+  '@ts-rest/fastify':
+    specifier: 3.52.1
+    version: 3.52.1(@ts-rest/core@3.52.1)(fastify@5.6.1)(zod@3.25.76)
   '@universal-middleware/core':
     specifier: ^0.4.10
     version: 0.4.11(fastify@5.6.1)
@@ -1176,26 +1176,18 @@ packages:
       zod: 3.25.76
     dev: false
 
-  /@ts-rest/serverless@3.52.1(@ts-rest/core@3.52.1)(zod@3.25.76):
-    resolution: {integrity: sha512-9lz6SVC/zOjR7Q70Uige1i4fgSLS5cPpei/ocBgdwhc/TJhKWTMQog2IQX3pT2nIA4B4QvZ54YyrBkSiwbrGPw==}
+  /@ts-rest/fastify@3.52.1(@ts-rest/core@3.52.1)(fastify@5.6.1)(zod@3.25.76):
+    resolution: {integrity: sha512-y+w3ENayNI77T0l2gcr9mobF3Nfc4yIb4487mvNMsMUkGLMHmaWzhLy3Mo/mswuoA+tVdOkrD8tJD38bLY7iYQ==}
     peerDependencies:
-      '@azure/functions': ^4.0.0
       '@ts-rest/core': ~3.52.0
-      '@types/aws-lambda': ^8.10.115
-      next: ^12.0.0 || ^13.0.0 || ^14.0.0
+      fastify: ^4.0.0
       zod: ^3.22.3
     peerDependenciesMeta:
-      '@azure/functions':
-        optional: true
-      '@types/aws-lambda':
-        optional: true
-      next:
-        optional: true
       zod:
         optional: true
     dependencies:
       '@ts-rest/core': 3.52.1(@types/node@20.19.21)(zod@3.25.76)
-      itty-router: 5.0.22
+      fastify: 5.6.1
       zod: 3.25.76
     dev: false
 
@@ -3004,10 +2996,6 @@ packages:
       has-symbols: 1.1.0
       set-function-name: 2.0.2
     dev: true
-
-  /itty-router@5.0.22:
-    resolution: {integrity: sha512-9hmdGErWdYDOurGYxSbqLhy4EFReIwk71hMZTJ5b+zfa2zjMNV1ftFno2b8VjAQvX615gNB8Qxbl9JMRqHnIVA==}
-    dev: false
 
   /jackspeak@4.1.1:
     resolution: {integrity: sha512-zptv57P3GpL+O0I7VdMJNBZCu+BPHVQUk55Ft8/QCJjTVxrnJHuVuX/0Bl2A6/+2oyR/ZMEuFKwmzqqZ/U5nPQ==}
