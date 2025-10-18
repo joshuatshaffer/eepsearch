@@ -1,11 +1,10 @@
 import "dotenv/config";
 
-import { createHandler, createMiddleware } from "@universal-middleware/fastify";
+import { createHandler } from "@universal-middleware/fastify";
 import Fastify from "fastify";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createDevMiddleware } from "vike";
-import { dbMiddleware } from "./db-middleware";
 import { tsRestHandler } from "./ts-rest-handler";
 import { vikeHandler } from "./vike-handler";
 
@@ -46,8 +45,6 @@ async function startServer() {
     ).devMiddleware;
     app.use(viteDevMiddleware);
   }
-
-  await app.register(createMiddleware(dbMiddleware)());
 
   app.all("/api/*", createHandler(tsRestHandler)());
 
