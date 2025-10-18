@@ -2,6 +2,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx ./server/main.ts",
+    "crawl": "tsx ./crawler/main.ts",
     "build": "vike build",
     "preview": "cross-env NODE_ENV=production tsx ./server/main.ts",
     "drizzle:generate": "drizzle-kit generate",

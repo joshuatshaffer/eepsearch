@@ -1,0 +1,116 @@
+{
+  "id": "7d2d4be1-7740-44f8-829b-3ea999f32127",
+  "prevId": "64b2e0b9-f059-4314-8f60-82615d267754",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.pages": {
+      "name": "pages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "body": {
+          "name": "body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "redirectsTo": {
+          "name": "redirectsTo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lastCrawledAt": {
+          "name": "lastCrawledAt",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tsVector": {
+          "name": "tsVector",
+          "type": "tsvector",
+          "primaryKey": false,
+          "notNull": true,
+          "generated": {
+            "as": "(\n          setweight(to_tsvector('english', coalesce(\"pages\".\"title\", '')), 'A') ||\n          setweight(to_tsvector('english', coalesce(\"pages\".\"body\", '')), 'B')\n        )",
+            "type": "stored"
+          }
+        }
+      },
+      "indexes": {
+        "pages_tsVector_index": {
+          "name": "pages_tsVector_index",
+          "columns": [
+            {
+              "expression": "tsVector",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "pages_redirectsTo_pages_id_fk": {
+          "name": "pages_redirectsTo_pages_id_fk",
+          "tableFrom": "pages",
+          "tableTo": "pages",
+          "columnsFrom": [
+            "redirectsTo"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "pages_url_unique": {
+          "name": "pages_url_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "url"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

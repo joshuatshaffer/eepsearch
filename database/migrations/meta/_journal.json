@@ -22,6 +22,20 @@
       "when": 1760819884231,
       "tag": "0002_fair_sunfire",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1760824796338,
+      "tag": "0003_steep_blue_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1760826824610,
+      "tag": "0004_crazy_selene",
+      "breakpoints": true
     }
   ]
 }

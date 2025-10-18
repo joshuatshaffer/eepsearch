@@ -1,0 +1,2 @@
+ALTER TABLE "pages" ADD COLUMN "redirectsTo" integer;--> statement-breakpoint
+ALTER TABLE "pages" ADD CONSTRAINT "pages_redirectsTo_pages_id_fk" FOREIGN KEY ("redirectsTo") REFERENCES "public"."pages"("id") ON DELETE set null ON UPDATE cascade;
