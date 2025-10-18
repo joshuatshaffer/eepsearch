@@ -40,7 +40,7 @@ export default function Page() {
         "Enter a URL and submit."
       ) : (
         <>
-          <pre>{result.bodyPlainText}</pre>
+          <pre>{result.body}</pre>
           <ul>
             {result.links.map((href) => (
               <li key={href}>
